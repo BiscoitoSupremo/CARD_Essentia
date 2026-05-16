@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Card Essentia</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Lacquer&family=Special+Elite&display=swap" rel="stylesheet">
+
+  <link rel="icon" type="image/png" href="logo.png">
+</head>
+<body>
+
+<!-- entrada e escolha da cor da interface -->
+<div class="onboard-screen" id="onboardScreen">
+  <div class="onboard-noise"></div>
+  <div class="onboard-inner">
+    <div class="onboard-tag">◈Essentia</div>
+    <h1 class="onboard-title">Jogar</h1>
+    <p class="onboard-sub">Escolha a cor para interface.</p>
+    <div class="color-presets" id="colorPresets">
+      <div class="color-preset selected" data-color="#cc1f1f" style="--pc:#cc1f1f" title="SANGUE"></div>
+      <div class="color-preset" data-color="#e85d04" style="--pc:#e85d04" title="BRASAS"></div>
+      <div class="color-preset" data-color="#f5a623" style="--pc:#f5a623" title="ÂMBAR"></div>
+      <div class="color-preset" data-color="#2ec4b6" style="--pc:#2ec4b6" title="CIANO"></div>
+      <div class="color-preset" data-color="#4cc9f0" style="--pc:#4cc9f0" title="GELO"></div>
+      <div class="color-preset" data-color="#7209b7" style="--pc:#7209b7" title="VIOLETA"></div>
+      <div class="color-preset" data-color="#06d6a0" style="--pc:#06d6a0" title="ESMERALDA"></div>
+      <div class="color-preset" data-color="#f0ece4" style="--pc:#f0ece4" title="BRANCO"></div>
+    </div>
+    <div class="color-custom-row">
+      <span class="onboard-label">OU ESCOLHA MANUALMENTE</span>
+      <input type="color" id="customColorPicker" value="#cc1f1f" class="custom-color-input" />
+    </div>
+    <div class="onboard-preview" id="onboardPreview"></div>
+    <button class="btn-onboard-confirm" id="btnOnboardConfirm">◈Ir para Roll</button>
+  </div>
+</div>
+
+<!-- BACKGROUND -->
+<div class="scanlines"></div>
+<div class="noise-overlay"></div>
+<canvas id="bgCanvas" class="bg-canvas"></canvas>
+
+<div class="page-wrapper" id="pageWrapper" style="opacity:0;pointer-events:none;">
+
+  <header class="site-header">
+    <div class="header-left">
+      <span class="header-tag">R</span>
+      <div class="header-bar"></div>
+      <span class="header-morse">studios</span>
+    </div>
+    <div class="header-center">
+      <h1 class="site-title">Essentia</h1>
+      <span class="title-icon">✳</span>
+    </div>
+    <div class="header-right">
+      <span class="header-num">202X</span>
+      <div class="header-labels">
+        <span>Morte</span>
+        <span>Sangue</span>
+        <span>Energia</span>
+        <span>Conhecimento</span>
+      </div>
+    </div>
+  </header>
+  <div class="di-men-label">Jogo do Arrebatamento</div>
+
+  <main class="card-container">
+
+    <!-- B1: PERSONAGEM -->
+    <section class="block block--personagem" id="block-personagem">
+      <div class="block-header">
+        <span class="block-tag">☻</span>
+        <h2 class="block-title">Sobrevivente</h2>
+        <div class="block-line"></div>
+      </div>
+      <div class="personagem-content">
+        <div class="char-photo-wrapper">
+          <div class="char-photo" id="charPhotoArea">
+            <img id="charPhotoImg" src="" alt="" style="display:none;" />
+            <div class="photo-placeholder" id="photoPlaceholder">
+              <span class="photo-icon">⊕</span>
+              <span class="photo-text">INSERIR FOTO</span>
+            </div>
+            <input type="file" id="charPhotoInput" accept="image/*" style="display:none;" />
+            <div class="char-badge" id="charBadge">
+              <img id="badgeImg" src="" alt="" style="display:none;" />
+              <span id="badgePlaceholder" class="badge-placeholder">⟁</span>
+              <input type="file" id="badgeInput" accept="image/png" style="display:none;" />
+            </div>
+          </div>
+          <div class="photo-hint">foto · ⟁ para trocar símbolo</div>
+        </div>
+        <div class="char-data">
+          <div class="char-name-row">
+            <div class="field-group field-group--name">
+              <label class="field-label">NOME</label>
+              <input class="field-input field-input--large" id="charName" type="text" placeholder="NOME DO PERSONAGEM" maxlength="30" />
+            </div>
+            <div class="field-group field-group--age">
+              <label class="field-label">IDADE</label>
+              <input class="field-input" id="charAge" type="number" placeholder="--" min="1" max="999" />
+            </div>
+          </div>
+          <div class="field-group">
+            <label class="field-label">NEX — <span id="nexValue">0</span>%</label>
+            <div class="nex-track">
+              <div class="nex-bar-bg">
+                <div class="nex-bar-fill" id="nexFill" style="width:0%"></div>
+                <div class="nex-bar-glow" id="nexGlow" style="width:0%"></div>
+              </div>
+              <div class="nex-steps" id="nexSteps"></div>
+            </div>
+          </div>
+          <div class="field-group">
+            <label class="field-label">DESCRIÇÃO</label>
+            <textarea class="field-textarea" id="charDesc" placeholder="História, aparência ou notas..."></textarea>
+          </div>
+          <button class="btn-save" id="saveCharBtn">◈ SALVAR PERSONAGEM</button>
+          <div class="save-feedback" id="saveFeedback"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- B2: INVENTÁRIO -->
+    <section class="block block--inventario" id="block-inventario">
+      <div class="block-header">
+        <span class="block-tag">☑︎</span>
+        <h2 class="block-title">INVENTÁRIO</h2>
+        <div class="block-line"></div>
+      </div>
+      <div class="inv-chest-wrapper">
+        <div class="inv-chest" id="invChest">
+          <div class="chest-visual">
+            <div class="chest-body">
+              <div class="chest-stripes"></div>
+              <div class="chest-lock">
+                <div class="lock-shackle"></div>
+                <div class="lock-body"><span>𖤐</span></div>
+              </div>
+              <div class="chest-scan-line"></div>
+            </div>
+            <div class="chest-label">ABRIR BOLSA</div>
+            <div class="chest-hint">[ CLIQUE PARA ABRIR ]</div>
+          </div>
+        </div>
+      </div>
+      <!-- Sobreposição do inventário -->
+      <div class="inv-overlay" id="invOverlay">
+        <div class="inv-modal">
+          <div class="inv-modal-header">
+            <h3 class="inv-modal-title">◈ INVENTÁRIO <span class="inv-drag-hint">— ARRASTE PARA REORDENAR</span></h3>
+            <button class="inv-close-btn" id="invCloseBtn">✕ FECHAR</button>
+          </div>
+          <div class="inv-grid" id="invGrid"></div>
+        </div>
+      </div>
+      <!-- Detalhes do item -->
+      <div class="item-overlay" id="itemOverlay">
+        <div class="item-modal">
+          <div class="item-modal-header">
+            <span class="item-type-badge" id="itemTypeBadge">OBJETO</span>
+            <h3 class="item-modal-name" id="itemModalName">—</h3>
+          </div>
+          <div class="item-modal-body">
+            <div class="item-stat"><span class="item-stat-label">PESO</span><span class="item-stat-val" id="itemModalPeso">—</span></div>
+            <div class="item-stat"><span class="item-stat-label">TIPO</span><span class="item-stat-val" id="itemModalTipo">—</span></div>
+            <div class="item-desc-block"><span class="item-stat-label">DESCRIÇÃO</span><p class="item-modal-desc" id="itemModalDesc">—</p></div>
+          </div>
+          <div class="item-modal-actions">
+            <button class="btn-edit-item" id="btnEditItem">✎ EDITAR</button>
+            <button class="btn-danger-item" id="btnDeleteItem">✕ REMOVER</button>
+            <button class="btn-close-item" id="btnCloseItem">← VOLTAR</button>
+          </div>
+        </div>
+      </div>
+      <!-- Formulário de item -->
+      <div class="item-form-overlay" id="itemFormOverlay">
+        <div class="item-form-modal">
+          <div class="item-form-header"><h3 class="item-form-title">◈ <span id="itemFormTitle">NOVO ITEM</span></h3></div>
+          <div class="item-form-body">
+            <div class="field-group">
+              <label class="field-label">NOME</label>
+              <input class="field-input" id="itemName" type="text" placeholder="Ex: Faca Ritual" />
+            </div>
+            <div class="field-row">
+              <div class="field-group">
+                <label class="field-label">PESO</label>
+                <input class="field-input" id="itemPeso" type="number" placeholder="0" min="0" step="0.1" />
+              </div>
+              <div class="field-group">
+                <label class="field-label">TIPO</label>
+                <select class="field-select" id="itemTipo">
+                  <option value="">— SELECIONE —</option>
+                  <option value="ARMA">⚔ ARMA</option>
+                  <option value="OBJETO">◈ OBJETO</option>
+                  <option value="EQUIPAMENTO">🛡 EQUIPAMENTO</option>
+                  <option value="COMIDA">⊕ COMIDA</option>
+                </select>
+              </div>
+            </div>
+            <div class="field-group">
+              <label class="field-label">DESCRIÇÃO</label>
+              <textarea class="field-textarea field-textarea--sm" id="itemDesc" placeholder="Descreva o item..."></textarea>
+            </div>
+          </div>
+          <div class="item-form-actions">
+            <button class="btn-save" id="btnSaveItem">◈ SALVAR</button>
+            <button class="btn-cancel" id="btnCancelItem">✕ CANCELAR</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- B3: TERMINAL -->
+    <section class="block block--terminal" id="block-terminal">
+      <div class="block-header">
+        <span class="block-tag">✎</span>
+        <h2 class="block-title">TERMINAL</h2>
+        <div class="block-line"></div>
+        <span class="terminal-status-badge" id="terminalStatusBadge">● ONLINE</span>
+      </div>
+      <div class="terminal-body">
+        <div class="terminal-log-list" id="terminalLogList"></div>
+        <div class="terminal-input-row">
+          <span class="terminal-prompt">&gt;_</span>
+          <input class="terminal-input" id="terminalInput" type="text" placeholder="Transmissão, pista, nota de missão..." autocomplete="off" />
+          <button class="terminal-send-btn" id="terminalSendBtn">⏎</button>
+        </div>
+        <div class="terminal-attach-row">
+          <label class="terminal-attach-btn" for="terminalFileInput">
+            ⊕ ANEXAR ARQUIVO
+            <input type="file" id="terminalFileInput" multiple accept="image/*,audio/*,.pdf,.txt" style="display:none;" />
+          </label>
+          <span class="terminal-attach-hint">imagem · áudio · pdf · txt</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- B4: STATUS -->
+    <section class="block block--status" id="block-status">
+      <div class="block-header">
+        <span class="block-tag">♙</span>
+        <h2 class="block-title">CARGO</h2>
+        <div class="block-line"></div>
+      </div>
+      <div class="status-content">
+        <div class="field-group">
+          <label class="field-label">FUNÇÃO DO PERSONAGEM</label>
+          <div class="role-grid" id="roleGrid">
+            <button class="role-btn" data-role="Líder">⬡ LÍDER</button>
+            <button class="role-btn" data-role="Co-Líder">⬡ CO-LÍDER</button>
+            <button class="role-btn" data-role="Tanque">⬡ TANQUE</button>
+            <button class="role-btn" data-role="Cartógrafo">⬡ CARTÓGRAFO</button>
+            <button class="role-btn" data-role="Armeiro">⬡ ARMEIRO</button>
+            <button class="role-btn" data-role="Vista">⬡ VISTA</button>
+          </div>
+        </div>
+        <div class="class-points-section" id="classPointsSection">
+          <button class="btn-open-points" id="btnOpenPoints">◈ CONFIGURAR PONTOS DE CARGO</button>
+          <div class="points-setup" id="pointsSetup" style="display:none;">
+            <p class="points-setup-label">QUANTIDADE DE PONTOS DE CARGO</p>
+            <div class="points-circles-setup" id="pointsCirclesSetup"></div>
+            <div class="points-setup-actions">
+              <button class="btn-save" id="btnSavePoints">◈ CONFIRMAR</button>
+              <button class="btn-cancel" id="btnCancelPoints">✕ CANCELAR</button>
+            </div>
+          </div>
+          <div class="points-wheel-wrapper" id="pointsWheelWrapper" style="display:none;">
+            <p class="points-wheel-label">PONTOS DE CARGO — <span id="pointsRemaining">0</span> RESTANTES</p>
+            <div class="points-wheel" id="pointsWheel"></div>
+            <div class="points-wheel-actions">
+              <button class="btn-add-point" id="btnAddPoint">+ RECEBER PONTO</button>
+              <button class="btn-reset-points" id="btnResetPoints">↺ RECONFIGURAR</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- B5: CONEXÕES -->
+    <section class="block block--conexoes" id="block-conexoes">
+      <div class="block-header">
+        <span class="block-tag">🅞</span>
+        <h2 class="block-title">CONEXÕES</h2>
+        <div class="block-line"></div>
+      </div>
+      <div class="conexoes-body">
+        <div class="conexoes-list" id="conexoesList"></div>
+        <button class="btn-add-conexao" id="btnAddConexao">⊕ NOVA CONEXÃO</button>
+      </div>
+      <!-- Conexão Form -->
+      <div class="conexao-form-overlay" id="conexaoFormOverlay">
+        <div class="item-form-modal">
+          <div class="item-form-header"><h3 class="item-form-title">◈ <span id="conexaoFormTitle">NOVA CONEXÃO</span></h3></div>
+          <div class="item-form-body">
+            <div class="field-group">
+              <label class="field-label">NOME</label>
+              <input class="field-input" id="conexaoName" type="text" placeholder="Nome do personagem ou NPC" />
+            </div>
+            <div class="field-row">
+              <div class="field-group">
+                <label class="field-label">TIPO</label>
+                <select class="field-select" id="conexaoTipo">
+                  <option value="player">PLAYER</option>
+                  <option value="npc">NPC</option>
+                  <option value="lider">SUPERIOR</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label class="field-label">RELAÇÃO</label>
+                <select class="field-select" id="conexaoRelacao">
+                  <option value="aliado">ALIADO</option>
+                  <option value="neutro">NEUTRO</option>
+                  <option value="inimigo">INIMIGO</option>
+                </select>
+              </div>
+            </div>
+            <div class="field-group">
+              <label class="field-label">NÍVEL DE CONEXÃO INICIAL</label>
+              <input class="field-input" id="conexaoNivel" type="number" placeholder="0" min="0" max="7" />
+            </div>
+            <div class="field-group">
+              <label class="field-label">NOTA</label>
+              <textarea class="field-textarea field-textarea--sm" id="conexaoNota" placeholder="Observações sobre esta conexão..."></textarea>
+            </div>
+          </div>
+          <div class="item-form-actions">
+            <button class="btn-save" id="btnSaveConexao">◈ SALVAR</button>
+            <button class="btn-cancel" id="btnCancelConexao">✕ CANCELAR</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <span>R_Studios</span>
+    <div style="display:flex;align-items:center;gap:14px;">
+      <button class="btn-change-color" id="btnChangeColor">◈ MUDAR COR</button>
+      <div class="footer-dots">· · · ·· · ·</div>
+    </div>
+  </footer>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

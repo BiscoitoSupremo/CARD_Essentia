@@ -798,3 +798,49 @@ body[data-class="Vista"] .site-header::before{
   .conexao-pip { width: 18px; height: 18px; }
   .role-grid { grid-template-columns: 1fr 1fr; }
 }
+.inv-overlay {
+  padding: 12px;
+  align-items: flex-start;
+  padding-top: 20px;
+  box-sizing: border-box;
+}
+
+.inv-modal {
+  width: 100%;
+  max-width: 700px;
+  max-height: 90vh;
+  box-sizing: border-box;
+  overflow-y: auto;
+}
+
+@media (max-width: 700px) {
+  .inv-overlay {
+    padding: 10px;
+    padding-top: 16px;
+  }
+
+  .inv-modal {
+    padding: 14px 12px;
+    max-height: 88vh;
+  }
+
+  .inv-modal-header {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .inv-modal-title {
+    font-size: 1rem;
+  }
+
+  .inv-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+}
+
+@media (max-width: 380px) {
+  .inv-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

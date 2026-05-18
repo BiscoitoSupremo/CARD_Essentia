@@ -1,8 +1,3 @@
-/* ════════════════════════════════════════════════
-   OUTER — DIMENSIONS · script.js
-════════════════════════════════════════════════ */
-
-// ── Helpers ──────────────────────────────────────
 const $  = id => document.getElementById(id);
 const qs = s  => document.querySelector(s);
 const qsa= s  => document.querySelectorAll(s);
